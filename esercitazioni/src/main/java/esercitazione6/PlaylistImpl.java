@@ -3,6 +3,7 @@ package esercitazione6;
 import java.util.*;
 
 public class PlaylistImpl implements Playlist{
+
     private class IteratoreInverso implements Iterator<Brano> {
         private int posizione = playlist.size() - 1;
 
@@ -21,7 +22,7 @@ public class PlaylistImpl implements Playlist{
         }
     }
 
-    private List<Brano> playlist;
+    private final List<Brano> playlist;
 
     public PlaylistImpl(){
         playlist = new ArrayList<Brano>();
