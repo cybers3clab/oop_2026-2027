@@ -58,7 +58,28 @@ public class LinkedPlaylist<T extends ContenutoAudio> implements Playlist<T> {
 
     @Override
     public Iterator<T> iterator() {
-        //TODO: continuare
-        return null;
+        return new PlaylistIterator();
+    }
+
+    private class PlaylistIterator implements Iterator<T> {
+        private Nodo<T> corrente;
+
+        public PlaylistIterator() {
+            this.corrente = testa;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return corrente != null;
+        }
+
+        @Override
+        public T next() {
+            if(!hasNext())
+                throw new NoSuchElementException();
+            T ret = corrente.elemento;
+            corrente = corrente.succ;
+            return ret;
+        }
     }
 }
